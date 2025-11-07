@@ -4,18 +4,18 @@ import sequelize from "./models/index.js";
 import authRoutes from "./routes/authRoutes.js";
 import cveRoutes from "./routes/cveRoutes.js";
 
-
 dotenv.config();
 const app = express();
-app.use(express.json()); // To read JSON data from requests
+// test git
+// Middleware to parse JSON body
+app.use(express.json());
 
-app.use("/api", authRoutes); // Add routes for /api/register
+// Routes
+app.use("/api", authRoutes);
 app.use("/api", cveRoutes);
-
-
-// Start server and connect DB
+// Sync database
 sequelize.sync().then(() => {
-  console.log("✅ Database ready");
+  console.log("✅ Database connected and tables created!");
   const PORT = process.env.PORT || 5000;
-  app.listen(PORT, () => console.log(`🚀 Running on port ${PORT}`));
+  app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
 });

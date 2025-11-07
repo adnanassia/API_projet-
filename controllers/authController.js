@@ -31,10 +31,10 @@ export const login = async (req, res) => {
 
     // 🔑 Create a token
     const token = jwt.sign(
-  { id: user.id, email: user.email, role: user.role },
-  process.env.JWT_SECRET,
-  { expiresIn: process.env.JWT_EXPIRES }
-);
+        { id: user.id, email: user.email, role: user.role },
+        process.env.JWT_SECRET,
+        { expiresIn: process.env.JWT_EXPIRES }
+    );
 
     res.json({
       message: "Login successful",
